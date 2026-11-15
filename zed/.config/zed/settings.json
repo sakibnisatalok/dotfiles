@@ -7,15 +7,47 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "thinking_level": "medium"
+      },
+      "type": "registry"
+    }
+  },
+  "buffer_font_weight": 450.0,
+  "tabs": {
+    "git_status": false
+  },
+  "status_bar": {
+    "show_active_file": true
+  },
+  "vim_mode": true,
+  "relative_line_numbers": "enabled",
+  "gutter": { "line_numbers": true },
+  "vertical_scroll_margin": 5,
+  "hard_tabs": false,
+  "auto_indent": "syntax_aware",
+  "use_smartcase_search": true,
+  "pane_split_direction_vertical": "right",
+  "pane_split_direction_horizontal": "down",
+  "vim": {
+    "cursor_shape": {
+      "replace": "block"
+    },
+    "toggle_relative_line_numbers": false
+  },
   "cli_default_open_behavior": "new_window",
   "show_whitespaces": "boundary",
-  "tab_size": 5,
+  "tab_size": 2,
   "tab_bar": {
     "show": false
   },
   "show_edit_predictions": false,
   "diagnostics_max_severity": "off",
   "title_bar": {
+    "show_menus": false,
+    "show_branch_status_icon": true,
     "open_menus_on_hover": true
   },
   "diagnostics": {
@@ -33,6 +65,8 @@
     }
   },
   "search": {
+    "case_sensitive": false,
+    "search_on_type": true,
     "regex": false
   },
   "proxy": "",
@@ -42,6 +76,9 @@
     "dark": "JetBrains Icons Light"
   },
   "project_panel": {
+    "diagnostic_badges": false,
+    "git_status_indicator": true,
+    "bold_folder_labels": false,
     "dock": "left",
   },
   "outline_panel": {
@@ -54,7 +91,7 @@
     "terminal_init_command": "",
     "default_model": {
       "provider": "zed.dev",
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6-sol",
       "enable_thinking": true,
       "effort": "medium"
     },
@@ -64,6 +101,8 @@
     "model_parameters": [],
   },
   "git_panel": {
+    "file_icons": false,
+    "tree_view": false,
     "dock": "left",
   },
   "calls": {
@@ -74,14 +113,15 @@
   "theme": {
     "mode": "dark",
     "light": "Ayu Light",
-    "dark": "GitHub Dark Dimmed",
+    "dark": "Kanagawa Wave",
   },
 
   "buffer_font_family": "JetBrains Mono",
-  "buffer_font_size": 14,
+  "buffer_font_size": 16.0,
   "ui_font_family": "JetBrains Mono",
   "ui_font_size": 16,
   "terminal": {
+    "show_count_badge": false,
     "copy_on_select": true,
     "alternate_scroll": "off",
     "scrollbar": {

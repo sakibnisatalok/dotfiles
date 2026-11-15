@@ -1,0 +1,15 @@
+[
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      "space w": "workspace::Save",
+      "space q": [
+        "pane::CloseActiveItem",
+        {
+          "save_intent": "close"
+        }
+      ],
+      "escape": "buffer_search::Dismiss"
+    }
+  }
+]

@@ -1,9 +1,4 @@
-
-
-# Added by Toolbox App
-export PATH="$PATH:/Users/sakibnisatalok/Library/Application Support/JetBrains/Toolbox/scripts"
-
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/sakibnisatalok/.local/bin:$PATH"
+# Load shared cross-OS environment variables & PATHs for login shells
+if [ -f "$HOME/.config/shell/env.sh" ]; then
+    source "$HOME/.config/shell/env.sh"
+fi
