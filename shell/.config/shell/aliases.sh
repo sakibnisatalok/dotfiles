@@ -40,3 +40,95 @@ sdat() {
     fi
     sudo shutdown -h "$1"
 }
+
+# ------------------------------------------------------------------------------
+# Modern CLI replacements: eza (ls), bat (cat), yazi (y)
+# ------------------------------------------------------------------------------
+
+# Remove any Oh My Zsh / distro default 'ls' alias before defining function
+unalias ls 2>/dev/null
+
+ls() {
+    if ! command -v eza >/dev/null 2>&1; then
+        command ls "$@"
+        return
+    fi
+
+    local args=()
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            -tree)
+                args+=(--tree)
+                ;;
+            -dir|-dirs)
+                args+=(--only-dirs)
+                ;;
+            -file|-files)
+                args+=(--only-files)
+                ;;
+            -depth)
+                shift
+                if [ $# -gt 0 ]; then
+                    args+=(--level="$1")
+                fi
+                ;;
+            -depth=*)
+                args+=(--level="${1#-depth=}")
+                ;;
+            -long)
+                args+=(--long --git --header)
+                ;;
+            -one)
+                args+=(--oneline)
+                ;;
+            -all)
+                args+=(--all)
+                ;;
+            -gi)
+                args+=(--git-ignore)
+                ;;
+            -size)
+                args+=(--sort=size)
+                ;;
+            -time)
+                args+=(--sort=modified)
+                ;;
+            -rev)
+                args+=(--reverse)
+                ;;
+            *)
+                args+=("$1")
+                ;;
+        esac
+        shift
+    done
+
+    eza --icons=auto --group-directories-first "${args[@]}"
+}
+
+# Quick shortcuts built on the ls() function above
+alias ll='ls -long -all'
+alias la='ls -all'
+alias lt='ls -tree -depth 2'
+alias ld='ls -dir'
+alias lf='ls -file'
+alias l1='ls -one'
+
+# Replace cat with bat (macOS: bat, Ubuntu: batcat)
+if command -v bat >/dev/null 2>&1; then
+    alias cat='bat --paging=never'
+elif command -v batcat >/dev/null 2>&1; then
+    alias cat='batcat --paging=never'
+fi
+
+# Yazi wrapper: press 'q' to quit & cd into the directory, 'Q' to quit without cd
+if command -v yazi >/dev/null 2>&1; then
+    y() {
+        local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+        yazi "$@" --cwd-file="$tmp"
+        if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+            builtin cd -- "$cwd"
+        fi
+        rm -f -- "$tmp"
+    }
+fi

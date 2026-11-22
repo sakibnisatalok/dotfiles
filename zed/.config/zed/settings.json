@@ -7,10 +7,18 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "soft_wrap_indent": "extra_two",
+  "soft_wrap": "editor_width",
+  "languages": {
+    "JavaScript": {
+      "show_edit_predictions": true
+    }
+  },
   "agent_servers": {
     "antigravity-acp": {
       "default_config_options": {
-        "thinking_level": "medium"
+        "model": "gemini-4-neon",
+        "thinking_level": "high"
       },
       "type": "registry"
     }
@@ -113,7 +121,7 @@
   "theme": {
     "mode": "dark",
     "light": "Ayu Light",
-    "dark": "Kanagawa Wave",
+    "dark": "Gruvbox ish Dark Hard",
   },
 
   "buffer_font_family": "JetBrains Mono",
