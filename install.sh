@@ -64,7 +64,8 @@ mkdir -p "$HOME/.config/shell" \
          "$HOME/.config/ghostty"
 
 if [ "$OS" = "Darwin" ]; then
-    mkdir -p "$HOME/Library/Application Support/com.mitchellh.ghostty"
+    mkdir -p "$HOME/Library/Application Support/com.mitchellh.ghostty" \
+             "$HOME/.config/rex"
 fi
 
 # 5. Clean up legacy symlinks or back up conflicting default files in $HOME
@@ -105,7 +106,7 @@ for item in "${COMMON_TARGETS[@]}"; do
 done
 
 if [ "$OS" = "Darwin" ]; then
-    for item in ".zshrc" ".zprofile" ".oh-my-zsh" ".config/zsh/completions" "Brewfile" "Library/Application Support/com.mitchellh.ghostty/config"; do
+    for item in ".zshrc" ".zprofile" ".oh-my-zsh" ".config/zsh/completions" ".config/rex/init.lua" "Brewfile" "Library/Application Support/com.mitchellh.ghostty/config"; do
         backup_or_unlink "$item"
     done
 else
@@ -125,7 +126,7 @@ cd "$DOTFILES_DIR"
 PACKAGES=(shell vim nvim tmux zed)
 
 if [ "$OS" = "Darwin" ]; then
-    PACKAGES+=(zsh homebrew ghostty)
+    PACKAGES+=(zsh homebrew ghostty rex)
     info "Stowing macOS packages: ${PACKAGES[*]}"
     stow -v -R -t "$HOME" "${PACKAGES[@]}"
 else

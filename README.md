@@ -17,8 +17,8 @@ Run from inside `~/dotfile`:
 
 ```bash
 # Link individual packages
-stow shell zsh vim nvim tmux zed ghostty homebrew   # macOS
-stow shell bash vim nvim tmux zed                   # Ubuntu / Linux
+stow shell zsh vim nvim tmux zed ghostty homebrew rex   # macOS
+stow shell bash vim nvim tmux zed                       # Ubuntu / Linux
 
 # Re-link a package after adding/moving files
 stow -R zed
