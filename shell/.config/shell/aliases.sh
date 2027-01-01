@@ -1,5 +1,4 @@
-#!/usr/bin/env sh
-# Shared aliases and shell functions (loaded by both Zsh and Bash)
+# Shared aliases and shell functions (sourced by both Zsh and Bash)
 
 # Reload / edit shell config depending on current running shell
 if [ -n "${ZSH_VERSION:-}" ]; then
@@ -46,7 +45,7 @@ sdat() {
 # ------------------------------------------------------------------------------
 
 # Remove any Oh My Zsh / distro default 'ls' alias before defining function
-unalias ls 2>/dev/null
+unalias ls 2>/dev/null || true
 
 ls() {
     if ! command -v eza >/dev/null 2>&1; then
@@ -103,7 +102,11 @@ ls() {
         shift
     done
 
-    eza --icons=auto --group-directories-first "${args[@]}"
+    if [ ${#args[@]} -gt 0 ]; then
+        eza --icons=auto --group-directories-first "${args[@]}"
+    else
+        eza --icons=auto --group-directories-first
+    fi
 }
 
 # Quick shortcuts built on the ls() function above

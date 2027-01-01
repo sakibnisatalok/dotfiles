@@ -1,5 +1,11 @@
-#!/usr/bin/env sh
-# Shared environment variables and PATH configuration (loaded by both Zsh and Bash)
+# Shared environment variables and PATH configuration (sourced by both Zsh and Bash)
+
+# Guard against double-sourcing within the same shell process (e.g. .zprofile + .zshrc).
+# Intentionally not exported so child shells still initialize shell functions (nvm, pyenv).
+if [ -n "${_DOTFILES_ENV_LOADED:-}" ]; then
+    return 0 2>/dev/null || exit 0
+fi
+_DOTFILES_ENV_LOADED=1
 
 export PGPORT=5433
 
@@ -43,7 +49,13 @@ path_prepend "$HOME/go/bin"
 export PYENV_ROOT="$HOME/.pyenv"
 path_prepend "$PYENV_ROOT/bin"
 if command -v pyenv >/dev/null 2>&1; then
-    eval "$(pyenv init -)"
+    if [ -n "${ZSH_VERSION:-}" ]; then
+        eval "$(pyenv init - zsh)"
+    elif [ -n "${BASH_VERSION:-}" ]; then
+        eval "$(pyenv init - bash)"
+    else
+        eval "$(pyenv init -)"
+    fi
 fi
 
 # NVM (Node Version Manager)
@@ -51,14 +63,24 @@ export NVM_DIR="$HOME/.nvm"
 if [ -s "$NVM_DIR/nvm.sh" ]; then
     . "$NVM_DIR/nvm.sh"
 fi
-if [ -s "$NVM_DIR/bash_completion" ]; then
+if [ -n "${BASH_VERSION:-}" ] && [ -s "$NVM_DIR/bash_completion" ]; then
     . "$NVM_DIR/bash_completion"
 fi
 
-# Database clients (macOS Homebrew & custom installs)
+# pnpm (macOS & Linux)
+if [ "$(uname -s)" = "Darwin" ]; then
+    export PNPM_HOME="$HOME/Library/pnpm"
+else
+    export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+fi
+path_prepend "$PNPM_HOME"
+path_prepend "$PNPM_HOME/bin"
+
+# Database clients & keg-only Homebrew tools
 if [ -n "${HOMEBREW_PREFIX:-}" ]; then
     path_prepend "$HOMEBREW_PREFIX/opt/mysql-client/bin"
     path_prepend "$HOMEBREW_PREFIX/opt/postgresql@18/bin"
+    path_prepend "$HOMEBREW_PREFIX/opt/trash-cli/bin"
 fi
 path_append "/usr/local/mysql-9.6.0-macos15-arm64/bin"
 

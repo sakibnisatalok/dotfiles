@@ -1,19 +1,7 @@
 
 # -----------------------------
-# THEME 
+# THEME / COLORS (Kanagawa Wave)
 # -----------------------------
-#theme = Black 
-theme = Gruvbox Dark  
-
-
-cursor-color = #e0def4
-#------------------------------
-# Colors 
-#------------------------------
-#background = #282D2D
-#foreground = #ffffff
-#selection-background = #222222
-
 background = #1f1f28
 foreground = #dcd7ba
 selection-background = #2d4f67
@@ -81,7 +69,7 @@ scrollback-limit = 100000
 # -----------------------------
 # SHELL
 # -----------------------------
-shell-integration = zsh
+shell-integration = detect
 
 # -----------------------------
 # QUALITY OF LIFE

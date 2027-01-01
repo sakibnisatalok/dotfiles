@@ -7,17 +7,49 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "instrumentation": {
+    "performance_profiler": {
+      "enabled": true
+    }
+  },
+  "audio": {
+    "experimental.input_audio_device": "coreaudio:BuiltInMicrophoneDevice",
+    "experimental.output_audio_device": "coreaudio:BuiltInSpeakerDevice"
+  },
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": false
+    },
+    "date_format": "locale"
+  },
+  "use_system_window_tabs": false,
+  "colorize_brackets": false,
+  "toolbar": {
+    "code_actions": false,
+    "agent_review": true,
+    "quick_actions": true,
+    "selections_menu": true,
+    "breadcrumbs": true
+  },
+  "cursor_animation": {
+    "enabled": true
+  },
+  "use_display_p3": true,
   "soft_wrap_indent": "extra_two",
   "soft_wrap": "editor_width",
   "languages": {
     "JavaScript": {
-      "show_edit_predictions": true
+      "show_edit_predictions": false
     }
   },
   "agent_servers": {
+    "gemini": {
+      "type": "registry"
+    },
     "antigravity-acp": {
       "default_config_options": {
-        "model": "gemini-4-neon",
+        "mode": "auto_edit",
+        "model": "claude-opus-5-5",
         "thinking_level": "high"
       },
       "type": "registry"
@@ -28,11 +60,13 @@
     "git_status": false
   },
   "status_bar": {
+    "line_endings_button": false,
     "show_active_file": true
   },
   "vim_mode": true,
   "relative_line_numbers": "enabled",
-  "gutter": { "line_numbers": true },
+  "gutter": { "min_line_number_digits": 2,
+              "line_numbers": true },
   "vertical_scroll_margin": 5,
   "hard_tabs": false,
   "auto_indent": "syntax_aware",
@@ -54,7 +88,7 @@
   "show_edit_predictions": false,
   "diagnostics_max_severity": "off",
   "title_bar": {
-    "show_menus": false,
+    "show_menus": true,
     "show_branch_status_icon": true,
     "open_menus_on_hover": true
   },
@@ -86,7 +120,7 @@
   "project_panel": {
     "diagnostic_badges": false,
     "git_status_indicator": true,
-    "bold_folder_labels": false,
+    "bold_folder_labels": true,
     "dock": "left",
   },
   "outline_panel": {
@@ -109,6 +143,7 @@
     "model_parameters": [],
   },
   "git_panel": {
+    "show_count_badge": false,
     "file_icons": false,
     "tree_view": false,
     "dock": "left",
@@ -139,6 +174,6 @@
       "breadcrumbs": false
     },
     "font_family": "JetBrains Mono",
-    "font_size": 14,
+    "font_size": 16,
   },
 }

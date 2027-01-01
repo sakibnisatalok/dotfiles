@@ -33,14 +33,7 @@ if command -v but >/dev/null 2>&1; then
 fi
 
 # Network check (macOS built-in network quality & responsiveness test)
-alias netc='networkQuality -v'
-
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  ":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
-
+if command -v networkQuality >/dev/null 2>&1; then
+    alias netc='networkQuality -v'
+fi
 

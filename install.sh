@@ -52,6 +52,11 @@ if [ "$OS" = "Darwin" ] || command -v zsh >/dev/null 2>&1; then
 fi
 
 # 4. Pre-create target subdirectories so Stow links files rather than folding entire folders
+# If ~/.config/nvim was previously folded into a symlink, unlink it first
+if [ -L "$HOME/.config/nvim" ]; then
+    rm -f "$HOME/.config/nvim"
+fi
+
 mkdir -p "$HOME/.config/shell" \
          "$HOME/.config/zsh" \
          "$HOME/.config/nvim" \
@@ -83,8 +88,9 @@ fi
 COMMON_TARGETS=(
     ".vimrc"
     ".tmux.conf"
-    ".config/nvim"
     ".config/nvim/init.lua"
+    ".config/nvim/lazy-lock.json"
+    ".config/nvim/lua"
     ".config/zed/settings.json"
     ".config/zed/keymap.json"
     ".config/zed/extensions.json"
@@ -129,7 +135,7 @@ else
     fi
     info "Stowing Linux packages: ${PACKAGES[*]} ghostty"
     stow -v -R -t "$HOME" "${PACKAGES[@]}"
-    stow -v -R --ignore='^Library$' -t "$HOME" ghostty
+    stow -v -R --ignore='(^Library$|\.DS_Store)' -t "$HOME" ghostty
 fi
 
 # 7. Install captured fonts if not already present
